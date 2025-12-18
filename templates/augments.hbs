@@ -1,0 +1,177 @@
+<div class="dh-motherboard-content" style="background: #191919; color: #eee; padding: 10px;">
+    
+    <!-- Header with Tabs and Currency -->
+    <!-- Flex Item: Header (auto height) -->
+    <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 10px; border-bottom: 1px solid #444; padding-bottom: 5px; flex: 0 0 auto;">
+        
+        <!-- Tabs Navigation -->
+        <nav class="dh-tabs" style="display: flex; gap: 5px;">
+             <!-- NEW STORE BUTTON -->
+            <button type="button" class="dh-tab-btn nav-switch" data-action="openStore">
+                <i class="fa-solid fa-microchip"></i> Store
+            </button>
+            
+            <a class="dh-tab-btn {{#if isWeaponsTab}}active{{/if}}" data-action="changeTab" data-tab="weapons">
+                <i class="fa-solid fa-gavel"></i> Weapons
+            </a>
+            <a class="dh-tab-btn {{#if isArmorTab}}active{{/if}}" data-action="changeTab" data-tab="armor">
+                <i class="fa-solid fa-shield-halved"></i> Armor
+            </a>
+        </nav>
+
+        <!-- Current Actor Info -->
+        <div class="currency-left" style="font-size: 0.9em;">
+            <span class="label">Workshop:</span>
+            {{#if hasActor}}
+                <span class="value" style="color: #a0c960;">{{actor.name}}</span>
+            {{else}}
+                <span class="value" style="color: #c96060;">Viewing Mode</span>
+            {{/if}}
+        </div>
+    </div>
+
+    <!-- Scrollable Content -->
+    <!-- FIXED: Removed fixed height calc. Now uses Flexbox via class 'scroll-list' -->
+    <div class="augment-list scroll-list">
+        
+        <!-- Header Row -->
+        <div class="aug-header" style="display: grid; grid-template-columns: 50px 150px 50px 1fr 1fr 90px; background: #2f2f2f; padding: 8px; border-bottom: 2px solid #C9A060; font-weight: bold; text-align: center; position: sticky; top: 0; z-index: 5;">
+            <span>Icon</span>
+            <span style="text-align: left;">Name</span>
+            <span>Tier</span>
+            <span style="text-align: left;">Effect</span>
+            <span style="text-align: left;">Requirements</span>
+            <span>Action</span>
+        </div>
+
+        <!-- Items -->
+        {{#each augments}}
+        <div class="aug-row" style="display: grid; grid-template-columns: 50px 150px 50px 1fr 1fr 90px; padding: 8px; border-bottom: 1px solid #444; align-items: center; background: rgba(0,0,0,0.2); margin-bottom: 2px;">
+            
+            <!-- Icon -->
+            <div style="text-align: center;">
+                <img src="{{this.img}}" data-action="openCompendiumItem" data-item-id="{{this.id}}" 
+                     style="width: 32px; height: 32px; border: 1px solid #555; cursor: pointer; border-radius: 4px; transition: transform 0.2s;"
+                     onmouseover="this.style.transform='scale(1.1)'; this.style.borderColor='#C9A060';"
+                     onmouseout="this.style.transform='scale(1)'; this.style.borderColor='#555';"
+                     title="View Details">
+            </div>
+
+            <!-- Name, Slot Cost & Max -->
+            <div style="display: flex; flex-direction: column; align-items: flex-start; justify-content: center;">
+                <div style="font-family: 'Aleo', serif; font-size: 1.1em; font-weight: bold; color: #fff; display: flex; align-items: center;">
+                    {{this.name}}
+                    
+                    <!-- OWNED BADGE / OVER LIMIT ALERT -->
+                    {{#if this.hasAugment}}
+                        <div class="owned-badge {{#if this.isOverLimit}}over-limit{{/if}}" 
+                             title="{{#if this.isOverLimit}}WARNING: Exceeds Maximum Limit (Max: {{this.max}})!{{else}}Owned Quantity{{/if}}">
+                             {{#if this.isOverLimit}}
+                                <i class="fa-solid fa-triangle-exclamation"></i>
+                             {{else}}
+                                <i class="fa-solid fa-check"></i>
+                             {{/if}}
+                             <span>{{this.ownedCount}}</span>
+                        </div>
+                    {{/if}}
+                </div>
+                
+                <div style="display: flex; gap: 5px; flex-wrap: wrap;">
+                    <!-- SLOT COST BADGE -->
+                    {{#if this.slots}}
+                    <div class="slot-badge" title="Slot Cost: {{this.slots}}">
+                        <i class="fa-solid fa-cube"></i> {{this.slots}} Slots
+                    </div>
+                    {{/if}}
+
+                    <!-- MAX BADGE -->
+                    {{#if this.max}}
+                    <div class="max-badge" title="Maximum Allowed: {{this.max}}">
+                        <i class="fa-solid fa-ban"></i> Max: {{this.max}}
+                    </div>
+                    {{/if}}
+                </div>
+            </div>
+
+            <!-- Tier -->
+            <div style="text-align: center;">
+                <span class="tier-badge tier-{{this.tier}}">{{this.tier}}</span>
+            </div>
+
+            <!-- Effect -->
+            <div style="font-size: 0.9em; color: #ccc; padding-right: 10px;">
+                {{this.effect}}
+            </div>
+
+            <!-- Materials -->
+            <div class="mat-grid" style="display: flex; flex-wrap: wrap; gap: 5px;">
+                {{#each this.materials}}
+                <div class="mat-tag {{#if this.hasEnough}}mat-ok{{else}}mat-missing{{/if}}" 
+                     title="Owned: {{this.owned}} / Required: {{this.req}}">
+                    <span class="mat-qty">{{this.req}}</span>
+                    <span class="mat-name">{{this.name}}</span>
+                </div>
+                {{/each}}
+            </div>
+
+            <!-- Action Button -->
+            <div style="text-align: center;">
+                {{#if ../hasActor}}
+                    <button type="button" 
+                            data-action="buyAugment" 
+                            data-id="{{this.id}}" 
+                            data-name="{{this.name}}"
+                            class="craft-btn {{#if this.canCraft}}can-craft{{else}}locked{{/if}}"
+                            {{#unless this.canCraft}}disabled{{/unless}}>
+                        {{#if this.isLocked}}
+                            <i class="fa-solid fa-lock"></i>
+                        {{else if this.canCraft}}
+                            <i class="fa-solid fa-hammer"></i> Craft
+                        {{else}}
+                            <i class="fa-solid fa-lock"></i>
+                        {{/if}}
+                    </button>
+                {{else}}
+                    <span style="font-size:0.8em; color:#666;">-</span>
+                {{/if}}
+            </div>
+
+        </div>
+        {{/each}}
+        
+        {{#unless augments}}
+            <div style="padding: 20px; text-align: center; font-style: italic; color: #777;">
+                No augments found for this category.
+            </div>
+        {{/unless}}
+
+    </div>
+
+    <!-- FOOTER WITH LOCK CONTROLS -->
+    <!-- FIXED: Removed absolute positioning styles. CSS handles it now. -->
+    <footer class="main-footer" style="gap: 10px;">
+        {{#if isGM}}
+            <!-- GM LOCK BUTTON -->
+            <button type="button" class="transaction-btn" data-action="toggleLock" style="max-width: 150px; background: {{#if isShopLocked}}#5e2c2c{{else}}#2c4a5e{{/if}}; border-color: {{#if isShopLocked}}#c96060{{else}}#60a0c9{{/if}};">
+                <i class="fa-solid {{#if isShopLocked}}fa-lock{{else}}fa-lock-open{{/if}}"></i> 
+                {{#if isShopLocked}}Unlock{{else}}Lock{{/if}}
+            </button>
+        {{/if}}
+
+        {{#if isMaintenance}}
+            <div style="color: #666; font-style: italic; flex: 1; text-align: center;">
+                <i class="fa-solid fa-wrench"></i> Workshop Management (Viewing Mode)
+            </div>
+        {{else}}
+            {{#if (and isShopLocked (not isGM))}}
+                <div style="color: #c96060; font-weight:bold; font-family: 'Aleo'; font-size: 1.1em; flex: 1; text-align: center;">
+                    <i class="fa-solid fa-lock"></i> WORKSHOP LOCKED BY GM
+                </div>
+            {{else}}
+                <div style="color: #666; font-style: italic; flex: 1; text-align: center; font-size: 0.9em;">
+                    Gather materials to craft powerful augments.
+                </div>
+            {{/if}}
+        {{/if}}
+    </footer>
+</div>

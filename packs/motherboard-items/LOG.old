@@ -1,0 +1,15 @@
+2025/12/18-11:18:03.819 1d80 Recovering log #1323
+2025/12/18-11:18:03.823 1d80 Delete type=0 #1323
+2025/12/18-11:18:03.824 1d80 Delete type=3 #1321
+2025/12/18-14:03:11.938 874 Level-0 table #1328: started
+2025/12/18-14:03:11.939 874 Level-0 table #1328: 15744 bytes OK
+2025/12/18-14:03:11.940 874 Delete type=0 #1326
+2025/12/18-14:03:11.942 874 Manual compaction at level-0 from '!folders!4lFOVFAnQ3i7bIci' @ 72057594037927935 : 1 .. '!items.effects!xY7IFUHpRC4NtPhl.jMsn5qul1wCEwhle' @ 0 : 0; will stop at (end)
+2025/12/18-14:03:11.942 874 Manual compaction at level-1 from '!folders!4lFOVFAnQ3i7bIci' @ 72057594037927935 : 1 .. '!items.effects!xY7IFUHpRC4NtPhl.jMsn5qul1wCEwhle' @ 0 : 0; will stop at '!items.effects!u4nDm6G7NBPhbP8j.lb2XWNze1oO5NF39' @ 371 : 1
+2025/12/18-14:03:11.942 874 Compacting 1@1 + 1@2 files
+2025/12/18-14:03:11.945 874 Generated table #1329@1: 95 keys, 35265 bytes
+2025/12/18-14:03:11.945 874 Compacted 1@1 + 1@2 files => 35265 bytes
+2025/12/18-14:03:11.946 874 compacted to: files[ 0 0 1 0 0 0 0 ]
+2025/12/18-14:03:11.946 874 Delete type=2 #1310
+2025/12/18-14:03:11.946 874 Delete type=2 #1328
+2025/12/18-14:03:11.953 874 Manual compaction at level-1 from '!items.effects!u4nDm6G7NBPhbP8j.lb2XWNze1oO5NF39' @ 371 : 1 .. '!items.effects!xY7IFUHpRC4NtPhl.jMsn5qul1wCEwhle' @ 0 : 0; will stop at (end)

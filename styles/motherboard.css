@@ -1,0 +1,619 @@
+/* SCOPED CSS: All rules MUST start with .dh-motherboard */
+
+.dh-motherboard {
+    min-height: 500px;
+    font-size: 13px;
+    color: var(--color-text-dark-primary);
+    overflow: hidden; 
+}
+
+.dh-motherboard .dh-motherboard-content {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    position: relative; 
+}
+
+.dh-motherboard .currency-display {
+    background: #191919;
+    color: #C9A060;
+    padding: 2px 15px; 
+    border-bottom: 2px solid #C9A060;
+    font-family: 'Aleo', serif;
+    flex: 0 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 40px;
+}
+
+.dh-motherboard .currency-left {
+    font-size: 1.2em;
+    font-weight: bold;
+}
+
+/* GM TOOLBAR */
+.dh-motherboard .gm-toolbar {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+}
+
+.dh-motherboard .gm-tool-btn {
+    border: 1px solid #555;
+    background: #333;
+    color: #ccc;
+    font-size: 0.8em;
+    padding: 4px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    text-transform: uppercase;
+    font-family: 'Lato', sans-serif;
+    font-weight: bold;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    line-height: normal;
+}
+
+.dh-motherboard .gm-tool-btn:hover { filter: brightness(1.2); }
+
+.dh-motherboard .gm-tool-btn.success { background: #1a381b; border-color: #2c5e2e; color: #a0c960; }
+.dh-motherboard .gm-tool-btn.danger { background: #381a1a; border-color: #5e2c2c; color: #c96060; }
+.dh-motherboard .gm-tool-btn.info { background: #1a2a38; border-color: #2c4a5e; color: #60a0c9; }
+.dh-motherboard .gm-tool-btn.warning { background: #38301a; border-color: #5e4e2c; color: #c9b060; }
+
+/* Two-Column Grid Layout */
+.dh-motherboard .trade-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    padding: 10px;
+    /* FIXED: Removed margin-bottom: 60px which was creating the black gap */
+    margin-bottom: 0; 
+    flex: 1; 
+    overflow: hidden; 
+    background: rgba(0,0,0,0.2);
+}
+
+.dh-motherboard .column {
+    display: flex;
+    flex-direction: column;
+    background: rgba(30, 30, 30, 0.5);
+    border: 1px solid var(--color-border-dark);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.dh-motherboard .column-header {
+    background: #2f2f2f;
+    color: #C9A060;
+    padding: 8px;
+    text-align: center;
+    font-family: 'Aleo', serif;
+    font-weight: bold;
+    border-bottom: 1px solid #C9A060;
+    text-transform: uppercase;
+    flex: 0 0 auto;
+}
+
+/* List Styling */
+.dh-motherboard .scroll-list {
+    flex: 1; 
+    overflow-y: auto;
+    background: rgba(0, 0, 0, 0.05);
+    min-height: 0; /* Important for flex containers */
+}
+
+.dh-motherboard .header-row, 
+.dh-motherboard .item-row {
+    display: grid;
+    gap: 5px;
+    padding: 5px;
+    align-items: center;
+    border-bottom: 1px solid var(--color-border-light-1);
+    border-left: 4px solid transparent; 
+}
+
+.dh-motherboard .item-row.disabled-row {
+    opacity: 0.5;
+    background: rgba(0,0,0,0.2);
+    pointer-events: none; 
+}
+.dh-motherboard .item-row.disabled-row .col-avail,
+.dh-motherboard .item-row.disabled-row .col-sale {
+    pointer-events: auto;
+}
+
+/* SOLD OUT STYLING - UPDATED COLOR */
+.dh-motherboard .disabled-text {
+    color: #ff5555; /* Brighter Red */
+    font-weight: 900;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-shadow: 0 0 4px rgba(255, 85, 85, 0.4);
+    font-size: 0.9em;
+}
+
+/* SALE STYLING & ANIMATION */
+@keyframes pulse-sale {
+    0% { opacity: 0.8; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.05); text-shadow: 0 0 5px #60c9a0; }
+    100% { opacity: 0.8; transform: scale(1); }
+}
+
+.dh-motherboard .sale-tag {
+    color: #60c9a0;
+    font-weight: bold;
+    font-size: 0.85em;
+    margin-left: 5px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: inline-block;
+    animation: pulse-sale 2s infinite ease-in-out;
+}
+
+.dh-motherboard .sale-price {
+    color: #60c9a0 !important;
+}
+
+/* --- HIGHLIGHT MODIFIED ROWS --- */
+.dh-motherboard .item-row.modified {
+    background: rgba(201, 160, 96, 0.25) !important;
+    border-left: 4px solid #C9A060;
+    box-shadow: inset 0 0 10px rgba(201, 160, 96, 0.1);
+}
+
+/* GRID LAYOUTS */
+
+/* Sell: Icon(28) Name(1fr) Price(60) Own(30) Controls(100) */
+.dh-motherboard .sell-col .header-row, 
+.dh-motherboard .sell-col .item-row {
+    grid-template-columns: 28px 1fr 60px 30px 100px;
+}
+
+/* Buy Column: DYNAMIC GRID based on User Role */
+
+/* GM View: Icon(28) Name(1fr) Price(60) Sale(30) Avail(30) Controls(100) */
+.dh-motherboard .buy-col.gm-view .header-row, 
+.dh-motherboard .buy-col.gm-view .item-row {
+    grid-template-columns: 28px 1fr 60px 30px 30px 100px;
+}
+
+/* Player View: NO Status Columns */
+/* Icon(28) Name(1fr) Price(60) Controls(100) */
+.dh-motherboard .buy-col.player-view .header-row, 
+.dh-motherboard .buy-col.player-view .item-row {
+    grid-template-columns: 28px 1fr 60px 100px;
+}
+
+.dh-motherboard .header-row {
+    background: var(--color-bg-btn-minor);
+    font-weight: bold;
+    text-align: center;
+    font-size: 0.9em;
+}
+
+.dh-motherboard .item-row:nth-child(even) {
+    background: rgba(255, 255, 255, 0.05); 
+}
+
+.dh-motherboard .item-row.unaffordable {
+    opacity: 0.6;
+    background: rgba(255, 0, 0, 0.05);
+}
+
+/* Columns */
+.dh-motherboard .col-icon img { 
+    width: 24px; 
+    height: 24px; 
+    border: none;
+    cursor: pointer;
+    transition: transform 0.1s;
+}
+.dh-motherboard .col-icon img:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 5px #C9A060;
+}
+
+.dh-motherboard .col-name { 
+    text-align: left; 
+    font-weight: 500; 
+    overflow: hidden; 
+    text-overflow: ellipsis; 
+    white-space: nowrap; 
+}
+
+.dh-motherboard .col-price { 
+    color: #C9A060; 
+    text-align: center; 
+    font-weight: bold; 
+    overflow: visible; 
+}
+.dh-motherboard .col-qty { 
+    text-align: center; 
+    color: var(--color-text-dark-secondary); 
+}
+
+.dh-motherboard .col-avail, 
+.dh-motherboard .col-sale {
+    text-align: center;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* GM Toggle Buttons */
+.dh-motherboard .avail-toggle-btn {
+    width: 24px; 
+    height: 24px;
+    border-radius: 4px;
+    border: 1px solid #555;
+    background: #333;
+    color: #888;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    font-size: 11px;
+}
+
+/* Availability State */
+.dh-motherboard .avail-toggle-btn.on {
+    background: #2c5e2e;
+    border-color: #a0c960;
+    color: #a0c960;
+}
+.dh-motherboard .avail-toggle-btn.on:hover { background: #3d8240; }
+
+.dh-motherboard .avail-toggle-btn.off {
+    background: #5e2c2c;
+    border-color: #c96060;
+    color: #c96060;
+}
+.dh-motherboard .avail-toggle-btn.off:hover { background: #823d3d; }
+
+/* Sale State */
+.dh-motherboard .avail-toggle-btn.on-sale {
+    background: #1a3838;
+    border-color: #60c9a0;
+    color: #60c9a0;
+}
+.dh-motherboard .avail-toggle-btn.on-sale:hover { background: #2c5e5e; }
+
+.dh-motherboard .avail-toggle-btn.off-sale {
+    background: #222;
+    border-color: #444;
+    color: #555;
+}
+.dh-motherboard .avail-toggle-btn.off-sale:hover { background: #333; color: #888; }
+
+
+/* Controls */
+.dh-motherboard .control-group {
+    display: flex;
+    justify-content: flex-end; 
+    align-items: center;
+    padding-right: 5px;
+    gap: 2px;
+}
+
+.dh-motherboard .hidden {
+    display: none !important;
+}
+
+/* BUTTONS */
+.dh-motherboard .ctrl-btn {
+    display: inline-flex; 
+    justify-content: center;
+    align-items: center;
+    width: 24px; 
+    height: 24px; 
+    padding: 0;
+    margin: 0;
+    line-height: 1;
+    border: 1px solid #777; 
+    border-radius: 4px; 
+    cursor: pointer;
+    font-size: 12px;
+    background: #333;
+    color: #eee;
+    transition: all 0.15s;
+}
+.dh-motherboard .ctrl-btn:hover {
+    background: #444;
+    border-color: #C9A060;
+    color: #fff;
+}
+.dh-motherboard .ctrl-btn i {
+    margin: 0; 
+    line-height: 0; 
+}
+
+.dh-motherboard .qty-input {
+    width: 35px; text-align: center; margin: 0 3px; height: 24px; font-size: 0.9em;
+}
+
+/* GM Price Select */
+.dh-motherboard .price-select {
+    width: 100%;
+    height: 22px;
+    font-size: 0.9em;
+    padding: 0;
+    border: 1px solid #C9A060;
+    background: #111;
+    color: #C9A060;
+    text-align: center;
+    cursor: pointer;
+}
+
+/* Main Footer */
+/* FIXED: Removed absolute positioning. Now sits naturally at bottom of flex column */
+.dh-motherboard .main-footer { 
+    /* position: absolute;  <-- REMOVED */
+    /* bottom: 0;           <-- REMOVED */
+    /* left: 0;             <-- REMOVED */
+    /* width: 100%;         <-- REMOVED */
+    flex: 0 0 auto;
+    height: 60px; 
+    padding: 10px; 
+    background: #191919; 
+    border-top: 2px solid #C9A060;
+    text-align: center;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center; 
+    align-items: center;
+    z-index: 10;
+}
+
+.dh-motherboard .transaction-btn {
+    width: 100%; 
+    max-width: 400px;
+    color: white; 
+    border: 1px solid #C9A060; 
+    padding: 10px;
+    font-family: 'Aleo', serif; 
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    font-size: 1.1em;
+    font-weight: bold;
+    border-radius: 4px;
+    background: linear-gradient(to bottom, #2c5e2e, #1a381b);
+    box-shadow: 0 0 10px rgba(44, 94, 46, 0.5);
+    transition: all 0.2s;
+}
+
+.dh-motherboard .transaction-btn:hover {
+    background: linear-gradient(to bottom, #3d8240, #2c5e2e);
+    box-shadow: 0 0 15px rgba(44, 94, 46, 0.8);
+    transform: translateY(-1px);
+}
+
+.dh-motherboard .transaction-btn:active {
+    transform: translateY(1px);
+}
+
+.dh-motherboard .no-items { padding: 2rem; text-align: center; font-style: italic; color: #888; }
+
+/* --- AUGMENT WINDOW STYLES --- */
+
+.dh-augments-window {
+    min-height: 600px;
+}
+
+.dh-motherboard .tier-badge {
+    display: inline-block;
+    width: 24px;
+    height: 24px;
+    line-height: 24px;
+    border-radius: 50%;
+    text-align: center;
+    font-weight: bold;
+    background: #333;
+    color: #fff;
+    font-size: 0.9em;
+}
+
+.dh-motherboard .tier-badge.tier-1 { background: #60c9a0; color: #1a3838; } /* Greenish */
+.dh-motherboard .tier-badge.tier-2 { background: #60a0c9; color: #1a2a38; } /* Blueish */
+.dh-motherboard .tier-badge.tier-3 { background: #a060c9; color: #2c1a38; } /* Purpleish */
+.dh-motherboard .tier-badge.tier-4 { background: #c9a060; color: #382c1a; } /* Goldish */
+
+/* Slot Badge */
+.dh-motherboard .slot-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.75em;
+    background: rgba(255, 255, 255, 0.1);
+    color: #aaa;
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin-top: 4px;
+    border: 1px solid #444;
+    white-space: nowrap;
+}
+
+/* Max Badge */
+.dh-motherboard .max-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.75em;
+    background: rgba(201, 96, 96, 0.15); /* Reddish tint for limit */
+    color: #c9a060; /* Gold text */
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin-top: 4px;
+    border: 1px solid #5e2c2c;
+    white-space: nowrap;
+}
+
+/* NEW: Owned Badge (Normal & Over Limit) */
+.dh-motherboard .owned-badge {
+    font-size: 0.7em;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: rgba(160, 201, 96, 0.2);
+    color: #a0c960;
+    border: 1px solid #2c5e2e;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+    margin-left: 8px;
+    font-weight: bold;
+}
+
+.dh-motherboard .owned-badge.over-limit {
+    background: rgba(201, 96, 96, 0.25);
+    color: #c96060;
+    border-color: #5e2c2c;
+    animation: flash-limit 2s infinite ease-in-out;
+}
+
+@keyframes flash-limit {
+    0%, 100% { opacity: 1; box-shadow: 0 0 5px rgba(201, 96, 96, 0.2); }
+    50% { opacity: 0.8; box-shadow: 0 0 8px rgba(201, 96, 96, 0.4); }
+}
+
+.dh-motherboard .mat-tag {
+    display: flex;
+    align-items: center;
+    background: #222;
+    border: 1px solid #444;
+    border-radius: 4px;
+    padding: 2px 6px;
+    font-size: 0.85em;
+    gap: 5px;
+}
+
+.dh-motherboard .mat-qty {
+    font-weight: bold;
+}
+
+.dh-motherboard .mat-tag.mat-ok {
+    border-color: #2c5e2e;
+    background: rgba(44, 94, 46, 0.2);
+}
+.dh-motherboard .mat-tag.mat-ok .mat-qty {
+    color: #a0c960;
+}
+
+.dh-motherboard .mat-tag.mat-missing {
+    border-color: #5e2c2c;
+    background: rgba(94, 44, 44, 0.2);
+    opacity: 0.8;
+}
+.dh-motherboard .mat-tag.mat-missing .mat-qty {
+    color: #c96060;
+}
+
+/* CRAFT BUTTON */
+.dh-motherboard .craft-btn {
+    border: 1px solid #555;
+    border-radius: 4px;
+    padding: 4px 10px;
+    font-family: 'Aleo', serif;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-transform: uppercase;
+    font-size: 0.85em;
+    width: 100%;
+}
+
+.dh-motherboard .craft-btn.can-craft {
+    background: #1a381b;
+    border-color: #2c5e2e;
+    color: #a0c960;
+}
+.dh-motherboard .craft-btn.can-craft:hover {
+    background: #2c5e2e;
+    color: #fff;
+}
+
+.dh-motherboard .craft-btn.locked {
+    background: #222;
+    border-color: #444;
+    color: #555;
+    cursor: not-allowed;
+}
+
+/* --- TABS --- */
+.dh-motherboard .dh-tabs {
+    flex: 1;
+}
+
+.dh-motherboard .dh-tab-btn {
+    background: #222;
+    color: #888;
+    border: 1px solid #444;
+    border-bottom: none;
+    padding: 6px 12px;
+    border-radius: 6px 6px 0 0;
+    cursor: pointer;
+    text-decoration: none;
+    font-family: 'Aleo', serif;
+    font-weight: bold;
+    transition: all 0.2s;
+    font-size: 0.95em;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.dh-motherboard .dh-tab-btn:hover {
+    background: #2a2a2a;
+    color: #ccc;
+}
+
+.dh-motherboard .dh-tab-btn.active {
+    background: #191919; /* Matches container bg */
+    color: #C9A060;
+    border-color: #C9A060;
+    border-bottom: 1px solid #191919; /* Hides border to blend in */
+    margin-bottom: -1px; /* Overlaps container border */
+    z-index: 2;
+}
+
+/* --- NAV SWITCH BUTTONS --- */
+.dh-motherboard .nav-switch-btn {
+    background: #1a2a38;
+    color: #60a0c9;
+    border: 1px solid #2c4a5e;
+    border-radius: 4px;
+    padding: 6px 12px;
+    cursor: pointer;
+    font-family: 'Aleo', serif;
+    font-weight: bold;
+    font-size: 0.9em;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s;
+}
+
+.dh-motherboard .nav-switch-btn:hover {
+    background: #2c4a5e;
+    color: #fff;
+    border-color: #60a0c9;
+}
+
+/* Special styling for Store Nav Button to distinguish from regular tabs */
+.dh-motherboard .dh-tab-btn.nav-switch {
+    background: #1a2a38;
+    color: #60a0c9;
+    border-color: #2c4a5e;
+    margin-right: 10px; /* Space from other tabs */
+}
+.dh-motherboard .dh-tab-btn.nav-switch:hover {
+    background: #2c4a5e;
+    color: #fff;
+}

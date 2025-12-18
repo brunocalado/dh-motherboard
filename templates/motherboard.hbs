@@ -1,0 +1,226 @@
+<div class="dh-motherboard-content">
+    
+    <!-- Header with Gold Display and GM Toolbar -->
+    <div class="currency-display">
+        <div class="currency-left" style="display: flex; align-items: center; gap: 15px;">
+            <!-- NAVIGATION SWITCH -->
+            <button type="button" class="nav-switch-btn" data-action="openAugments" title="Go to Workshop">
+                <i class="fa-solid fa-screwdriver-wrench"></i> Workshop
+            </button>
+
+            {{#if isMaintenance}}
+                <span class="label" style="color: #C9A060;"><i class="fa-solid fa-wrench"></i> GM MAINTENANCE MODE</span>
+            {{else}}
+                <span class="label">Funds:</span>
+                <span class="value">{{currentGold}} Q</span>
+                <span class="balance-preview"></span>
+            {{/if}}
+        </div>
+        
+        <!-- GM TOOLBAR (Right Side) -->
+        {{#if isGM}}
+        <div class="gm-toolbar">
+            <button type="button" data-action="randomStock" title="Randomize Stock" class="gm-tool-btn success">
+                <i class="fa-solid fa-dice"></i> Random
+            </button>
+            <button type="button" data-action="showAll" title="Show All Items (Available)" class="gm-tool-btn success">
+                <i class="fa-solid fa-eye"></i> Show All
+            </button>
+            <button type="button" data-action="hideAll" title="Hide All Items (Unavailable)" class="gm-tool-btn danger">
+                <i class="fa-solid fa-eye-slash"></i> Hide All
+            </button>
+             <button type="button" data-action="broadcastApp" title="Open for All Players" class="gm-tool-btn info">
+                <i class="fa-solid fa-share-nodes"></i> Broadcast
+            </button>
+            <button type="button" data-action="openConfig" title="Settings" class="gm-tool-btn warning">
+                <i class="fa-solid fa-cog"></i> Config
+            </button>
+        </div>
+        {{/if}}
+    </div>
+
+    <!-- Main 2-Column Layout -->
+    <div class="trade-columns">
+
+        <!-- Left Column: SELL -->
+        <div class="column sell-col">
+            <div class="column-header">
+                <i class="fa-solid fa-coins"></i> Sell
+            </div>
+
+            <div class="scroll-list">
+                <div class="header-row">
+                    <span class="col-icon"></span>
+                    <span class="col-name">Item</span>
+                    <span class="col-price">Price</span>
+                    <span class="col-qty">Own</span>
+                    <span class="col-action">Qty</span>
+                </div>
+                {{#each sellList}}
+                <!-- Adicionado: No modo maintenance, os itens sempre parecem ativos (hasItem forçado true no JS) -->
+                <div class="item-row {{#unless this.hasItem}}disabled-row{{/unless}}">
+                    <div class="col-icon">
+                        <img src="{{this.icon}}" class="open-compendium" data-action="openCompendiumItem" data-item-name="{{this.name}}" title="View Item Details"/>
+                    </div>
+                    <div class="col-name" title="{{this.name}}">{{this.name}}</div>
+                    
+                    <!-- Price Column (Sell uses Base Price) -->
+                    <div class="col-price">
+                        {{#if this.priceControl.isGM}}
+                            {{#if this.priceControl.isRange}}
+                                <select class="price-select" data-item-name="{{this.name}}">
+                                    {{#each this.priceControl.options}}
+                                        <option value="{{this.value}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>
+                                    {{/each}}
+                                </select>
+                            {{else}}
+                                {{this.displayPrice}}
+                            {{/if}}
+                        {{else}}
+                            {{this.displayPrice}}
+                        {{/if}}
+                    </div>
+
+                    <div class="col-qty">{{this.currentQty}}</div>
+                    
+                    <div class="col-action control-group">
+                        {{#if this.hasItem}}
+                            <!-- Disable controls in maintenance mode purely visual if desired, but JS blocks action anyway -->
+                            <button type="button" class="ctrl-btn" data-action="changeQuantity" data-action-type="sub" data-key="sell_{{this.id}}"><i class="fas fa-minus"></i></button>
+                            <input type="number" name="sell_{{this.id}}" data-key="sell_{{this.id}}" value="0" min="0" max="{{this.currentQty}}" class="qty-input">
+                            <button type="button" class="ctrl-btn" data-action="changeQuantity" data-action-type="add" data-key="sell_{{this.id}}"><i class="fas fa-plus"></i></button>
+                        {{else}}
+                            <span class="disabled-text">-</span>
+                        {{/if}}
+                    </div>
+                </div>
+                {{/each}}
+            </div>
+        </div>
+
+        <!-- Right Column: BUY -->
+        <div class="column buy-col {{#if isGM}}gm-view{{else}}player-view{{/if}}">
+            <div class="column-header">
+                <i class="fa-solid fa-cart-shopping"></i> Buy
+            </div>
+            
+            <div class="scroll-list">
+                <div class="header-row">
+                    <span class="col-icon"></span>
+                    <span class="col-name">Item</span>
+                    <span class="col-price">Price</span>
+                    
+                    <!-- GM STATUS Header (Icons Only) -->
+                    {{#if isGM}}
+                    <span class="col-sale" title="Sale Status"><i class="fa-solid fa-tag"></i></span>
+                    <span class="col-avail" title="Visibility"><i class="fa-solid fa-eye"></i></span>
+                    {{/if}}
+                    
+                    <span class="col-action">Qty</span>
+                </div>
+                {{#each buyList}}
+                <!-- Adicionado: Logica para nao ficar unaffordable no modo manutencao feita no JS (canAfford=true) -->
+                <div class="item-row {{#if this.isSoldOut}}disabled-row{{else}}{{#unless this.canAfford}}unaffordable{{/unless}}{{/if}}">
+                    <div class="col-icon">
+                        <img src="{{this.icon}}" class="open-compendium" data-action="openCompendiumItem" data-item-name="{{this.name}}" title="View Item Details"/>
+                    </div>
+                    
+                    <div class="col-name" title="{{this.name}}">
+                        {{this.name}}
+                        {{#if this.isOnSale}}
+                            <span class="sale-tag">(Sale!)</span>
+                        {{/if}}
+                    </div>
+                    
+                    <!-- Price Column (Buy uses Profit Margin + Sale) -->
+                    <div class="col-price {{#if this.isOnSale}}sale-price{{/if}}">
+                        {{#if this.priceControl.isGM}}
+                            {{#if this.priceControl.isRange}}
+                                <select class="price-select" data-item-name="{{this.name}}">
+                                    {{#each this.priceControl.options}}
+                                        <option value="{{this.value}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>
+                                    {{/each}}
+                                </select>
+                            {{else}}
+                                {{this.displayPrice}}
+                            {{/if}}
+                        {{else}}
+                            {{this.displayPrice}}
+                        {{/if}}
+                    </div>
+
+                    <!-- Available/Status Column (GM Only) -->
+                    {{#if ../isGM}}
+                    
+                    <!-- Sale Toggle -->
+                    <div class="col-sale">
+                        <button type="button" class="avail-toggle-btn {{#if this.isOnSale}}on-sale{{else}}off-sale{{/if}}" 
+                                data-action="toggleSale" 
+                                data-item-name="{{this.name}}"
+                                title="Toggle Sale Status">
+                             <i class="fa-solid fa-tag"></i>
+                        </button>
+                    </div>
+
+                    <!-- Availability Toggle -->
+                    <div class="col-avail">
+                        <button type="button" class="avail-toggle-btn {{#if this.isAvailable}}on{{else}}off{{/if}}" 
+                                data-action="toggleAvailability" 
+                                data-item-name="{{this.name}}"
+                                title="Toggle Visibility">
+                            {{#if this.isAvailable}}
+                                <i class="fa-solid fa-eye"></i>
+                            {{else}}
+                                <i class="fa-solid fa-eye-slash"></i>
+                            {{/if}}
+                        </button>
+                    </div>
+                    {{/if}}
+
+                    <!-- Controls -->
+                    <div class="col-action control-group">
+                        {{#if this.isAvailable}}
+                            <div class="buy-controls" style="display:flex; gap:2px; align-items:center;">
+                                <button type="button" class="ctrl-btn" data-action="changeQuantity" data-action-type="sub" data-key="buy_{{this.name}}"><i class="fas fa-minus"></i></button>
+                                <input type="number" name="buy_{{this.name}}" data-key="buy_{{this.name}}" value="0" min="0" max="{{this.maxBuy}}" class="qty-input">
+                                <button type="button" class="ctrl-btn" data-action="changeQuantity" data-action-type="add" data-key="buy_{{this.name}}"><i class="fas fa-plus"></i></button>
+                            </div>
+                        {{else}}
+                            <div class="sold-out-msg">
+                                <span class="disabled-text">SOLD OUT</span>
+                            </div>
+                        {{/if}}
+                    </div>
+                </div>
+                {{/each}}
+            </div>
+        </div>
+    </div>
+    
+    <footer class="main-footer" style="gap: 10px;">
+        {{#if isGM}}
+            <!-- GM LOCK BUTTON -->
+            <button type="button" class="transaction-btn" data-action="toggleLock" style="max-width: 150px; background: {{#if isShopLocked}}#5e2c2c{{else}}#2c4a5e{{/if}}; border-color: {{#if isShopLocked}}#c96060{{else}}#60a0c9{{/if}};">
+                <i class="fa-solid {{#if isShopLocked}}fa-lock{{else}}fa-lock-open{{/if}}"></i> 
+                {{#if isShopLocked}}Unlock{{else}}Lock{{/if}}
+            </button>
+        {{/if}}
+
+        {{#if isMaintenance}}
+            <div style="color: #666; font-style: italic; flex: 1; text-align: center;">
+                <i class="fa-solid fa-lock"></i> Transaction disabled (Maintenance Mode)
+            </div>
+        {{else}}
+            <!-- CONFIRM TRANSACTION BUTTON (DISABLED IF LOCKED FOR PLAYER) -->
+            {{#if (and isShopLocked (not isGM))}}
+                <button type="button" class="transaction-btn" disabled style="background: #333; border-color: #555; color: #888; cursor: not-allowed;">
+                    <i class="fa-solid fa-lock"></i> LOCKED
+                </button>
+            {{else}}
+                <button type="button" class="transaction-btn" data-action="processTransaction">
+                    <i class="fa-solid fa-repeat"></i> Confirm Transaction
+                </button>
+            {{/if}}
+        {{/if}}
+    </footer>
+</div>

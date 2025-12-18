@@ -1,0 +1,88 @@
+{
+  "id": "dh-motherboard",
+  "title": "DH Motherboard",
+  "version": "0.0.1",
+  "compatibility": {
+    "minimum": "13",
+    "verified": "13"
+  },
+  "authors": [
+    {
+      "name": "Motherboard",
+      "flags": {}
+    }
+  ],
+  "esmodules": [
+    "scripts/main.js"
+  ],
+  "styles": [
+    "styles/motherboard.css"
+  ],
+  "relationships": {
+    "systems": [
+      {
+        "id": "daggerheart",
+        "type": "system",
+        "compatibility": {}
+      }
+    ]
+  },
+
+  "packs": [
+    {
+      "label": "Items",
+      "type": "Item",
+      "name": "motherboard-items",
+      "path": "packs/motherboard-items",
+      "system": "daggerheart",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {}
+    },
+    {
+      "label": "Tables",
+      "type": "RollTable",
+      "name": "motherboard-tables",
+      "path": "packs/motherboard-tables",
+      "system": "daggerheart",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {}
+    },
+    {
+      "label": "Journals",
+      "type": "JournalEntry",
+      "name": "motherboard-journals",
+      "path": "packs/motherboard-journals",
+      "system": "daggerheart",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {}
+    }      
+  ],    
+
+  "packFolders": [
+    {
+      "name": "Motherboard",
+      "sorting": "a",
+      "color": "#ad0000",
+      "packs": [        
+        "motherboard-tables",        
+        "motherboard-items",
+        "motherboard-journals"
+      ],
+      "folders": []
+    }
+  ],  
+  
+  "url": "https://github.com/brunocalado/dh-motherboard",
+  "manifest": "https://raw.githubusercontent.com/brunocalado/dh-motherboard/main/module.json",
+  "download": "https://codeload.github.com/brunocalado/dh-motherboard/zip/main"
+  "description": "Motherboard frames resources and homebrew."
+}
