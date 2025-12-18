@@ -2,6 +2,7 @@
   "id": "dh-motherboard",
   "title": "DH Motherboard",
   "version": "0.0.1",
+  "description": "Motherboard frames resources and homebrew.",
   "compatibility": {
     "minimum": "13",
     "verified": "13"
@@ -84,5 +85,4 @@
   "url": "https://github.com/brunocalado/dh-motherboard",
   "manifest": "https://raw.githubusercontent.com/brunocalado/dh-motherboard/main/module.json",
   "download": "https://codeload.github.com/brunocalado/dh-motherboard/zip/main"
-  "description": "Motherboard frames resources and homebrew."
 }
